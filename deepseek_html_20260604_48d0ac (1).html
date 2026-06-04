@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BD FREE TOUR - ফ্রি ফায়ার টুর্নামেন্ট ২০২৬</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        :root {
+            --primary: #ff4757;
+            --primary-dark: #e84118;
+            --secondary: #0abde3;
+            --dark: #0f0f1a;
+            --darker: #07070f;
+            --glass: rgba(255,255,255,0.1);
+            --glass-border: rgba(255,255,255,0.2);
+            --neon-glow: 0 0 20px rgba(255,71,87,0.5);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--darker) 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* অ্যানিমেটেড ব্যাকগ্রাউন্ড */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255,71,87,0.1);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 8s infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* কাস্টম স্ক্রলবার */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--darker); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* হিরো সেকশন */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .logo-wrapper {
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 35px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            font-weight: 800;
+            box-shadow: var(--neon-glow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+        }
+
+        /* লাইভ টাইমার */
+        .live-timer {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 400px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .live-time {
+            font-size: 14px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .current-time {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: monospace;
+        }
+
+        /* কাউন্টডাউন */
+        .countdown-wrapper {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid var(--glass-border);
+        }
+
+        .countdown-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 20px;
+            min-width: 100px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .countdown-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* ডাউনলোড বাটন */
+        .download-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--neon-glow);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255,71,87,0.8);
+        }
+
+        /* স্ট্যাটস কার্ড */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            text-align: center;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .stat-icon {
+            font-size: 45px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        /* ফিচারস */
+        .features {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 35px 25px;
+            border-radius: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid var(--glass-border);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 35px;
+        }
+
+        /* শিডিউল */
+        .schedule {
+            margin: 60px 0;
+        }
+
+        .schedule-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .schedule-item {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s;
+        }
+
+        .schedule-item:hover {
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .schedule-date {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* সিপিএ সেকশন */
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(255,71,87,0.1), rgba(10,189,227,0.1));
+            border-radius: 40px;
+            margin: 50px 0;
+        }
+
+        /* ফুটার */
+        .footer {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 30px;
+            margin-top: 60px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 55px;
+            height: 55px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            .countdown-number { font-size: 28px; }
+            .countdown-item { min-width: 70px; padding: 15px; }
+            .stat-number { font-size: 24px; }
+            .section-title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation" id="bgAnimation"></div>
+
+<div class="container">
+    <!-- হিরো সেকশন -->
+    <section class="hero">
+        <div class="logo-wrapper">
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+            </div>
+        </div>
+        <h1>BD FREE TOUR<br>ফ্রি ফায়ার টুর্নামেন্ট ২০২৬</h1>
+        <p class="tagline">বাংলাদেশের সবচেয়ে বড় অনলাইন গেমিং টুর্নামেন্ট</p>
+
+        <!-- লাইভ টাইমার -->
+        <div class="live-timer">
+            <div class="live-time">
+                <i class="fas fa-circle" style="color: #ff4757; font-size: 10px;"></i> লাইভ নাও
+            </div>
+            <div class="current-time" id="liveTime"></div>
+            <div style="font-size: 12px; margin-top: 10px;">বাংলাদেশ স্ট্যান্ডার্ড টাইম</div>
+        </div>
+
+        <!-- কাউন্টডাউন (২৪ ঘন্টা পর রিসেট হবে) -->
+        <div class="countdown-wrapper">
+            <div class="countdown-title">
+                <i class="fas fa-clock"></i> টুর্নামেন্ট শুরু হতে বাকি
+            </div>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div>দিন</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div>ঘন্টা</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div>মিনিট</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div>সেকেন্ড</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ডাউনলোড বাটন -->
+        <a href="https://raw.githubusercontent.com/rhanmkind-boop/BD-FREE-TOUR/main/BD%20FREE%20TOUR%20(4).apk" class="download-btn" target="_blank">
+            <i class="fas fa-download"></i> এখনই অ্যাপ ডাউনলোড করুন
+        </a>
+    </section>
+
+    <!-- স্ট্যাটস -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-number">৫০,০০০+</div>
+            <div>সক্রিয় খেলোয়াড়</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+            <div class="stat-number">১০০০+</div>
+            <div>টিম রেজিস্ট্রেশন</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-headset"></i></div>
+            <div class="stat-number">২৪/৭</div>
+            <div>সাপোর্ট টিম</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-download"></i></div>
+            <div class="stat-number">৩০K+</div>
+            <div>ডাউনলোড</div>
+        </div>
+    </div>
+
+    <!-- ফিচারস -->
+    <section class="features">
+        <h2 class="section-title">🎮 কেন খেলবেন আমাদের সাথে?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h3>দ্রুত ম্যাচমেকিং</h3>
+                <p>সেকেন্ডের মধ্যে খেলা শুরু করুন</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>১০০% নিরাপদ</h3>
+                <p>হ্যাকার ফ্রি প্লাটফর্ম</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>রিয়েল টাইম র‍্যাঙ্কিং</h3>
+                <p>আপডেটেড লিডারবোর্ড</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                <h3>প্রফেশনাল টুর্নামেন্ট</h3>
+                <p>নিয়মিত টুর্নামেন্ট আয়োজন</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- শিডিউল -->
+    <section class="schedule">
+        <h2 class="section-title">📅 টুর্নামেন্ট শিডিউল</h2>
+        <div class="schedule-grid">
+            <div class="schedule-item">
+                <span><i class="fas fa-calendar-alt"></i> ১৫ জুন ২০২৬</span>
+                <span class="schedule-date">রেজিস্ট্রেশন শুরু</span>
+            </div>
+            <div class="schedule-item">
+                <span><i class="fas fa-calendar-alt"></i> ৩০ জুন ২০২৬</span>
+                <span class="schedule-date">রেজিস্ট্রেশন শেষ</span>
+            </div>
+            <div class="schedule-item">
+                <span><i class="fas fa-gamepad"></i> ৫ জুলাই ২০২৬</span>
+                <span class="schedule-date">প্রাথমিক রাউন্ড</span>
+            </div>
+            <div class="schedule-item">
+                <span><i class="fas fa-trophy"></i> ১৫ জুলাই ২০২৬</span>
+                <span class="schedule-date">ফাইনাল</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- সিপিএ সেকশন -->
+    <section class="cta-section">
+        <h2 style="font-size: 32px; margin-bottom: 20px;">🚀 প্রস্তুত তো?</h2>
+        <p style="margin-bottom: 25px;">বাংলাদেশের সেরা খেলোয়াড়দের সাথে প্রতিযোগিতা করুন</p>
+        <a href="https://raw.githubusercontent.com/rhanmkind-boop/BD-FREE-TOUR/main/BD%20FREE%20TOUR%20(4).apk" class="download-btn" target="_blank">
+            <i class="fas fa-download"></i> এখনই ডাউনলোড করুন
+        </a>
+    </section>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+        </div>
+        <p>© ২০২৬ BD FREE TOUR | সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="font-size: 13px; margin-top: 15px;">ডেভেলপড By <span style="color: var(--primary);">DEV IASAN</span></p>
+    </footer>
+</div>
+
+<script>
+    // ব্যাকগ্রাউন্ড অ্যানিমেশন
+    function createBubbles() {
+        const bg = document.getElementById('bgAnimation');
+        for(let i = 0; i < 50; i++) {
+            const span = document.createElement('span');
+            const size = Math.random() * 30 + 5;
+            span.style.width = size + 'px';
+            span.style.height = size + 'px';
+            span.style.left = Math.random() * 100 + '%';
+            span.style.animationDelay = Math.random() * 8 + 's';
+            span.style.animationDuration = Math.random() * 10 + 5 + 's';
+            bg.appendChild(span);
+        }
+    }
+    createBubbles();
+
+    // লাইভ টাইম আপডেট
+    function updateLiveTime() {
+        const now = new Date();
+        const bangladeshTime = now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka' });
+        const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+        const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+        const time = new Date(bangladeshTime).toLocaleTimeString('bn-BD', timeOptions);
+        const date = new Date(bangladeshTime).toLocaleDateString('bn-BD', dateOptions);
+        document.getElementById('liveTime').innerHTML = `${date} | ${time}`;
+    }
+    updateLiveTime();
+    setInterval(updateLiveTime, 1000);
+
+    // কাউন্টডাউন (প্রতি ২৪ ঘন্টা পর রিসেট হবে)
+    let lastReset = localStorage.getItem('lastReset');
+    let targetTime = localStorage.getItem('targetTime');
+
+    function resetCountdown() {
+        const now = new Date().getTime();
+        // ২৪ ঘন্টা পরের টাইম সেট করা
+        const newTarget = now + (24 * 60 * 60 * 1000);
+        localStorage.setItem('targetTime', newTarget);
+        localStorage.setItem('lastReset', now);
+        return newTarget;
+    }
+
+    function getTargetTime() {
+        const now = new Date().getTime();
+        if (!lastReset || !targetTime) {
+            return resetCountdown();
+        }
+        // চেক করা লাগে ২৪ ঘন্টা পেরিয়েছে কিনা
+        if (now - parseInt(lastReset) >= 24 * 60 * 60 * 1000) {
+            return resetCountdown();
+        }
+        return parseInt(targetTime);
+    }
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const target = getTargetTime();
+        const diff = target - now;
+
+        if (diff <= 0) {
+            resetCountdown();
+            return updateCountdown();
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (86400000)) / (3600000));
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+
+        document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+        document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ডাউনলোড বাটনে রিপল ইফেক্ট
+    const btns = document.querySelectorAll('.download-btn');
+    btns.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.backgroundColor = 'rgba(255,255,255,0.5)';
+            ripple.style.pointerEvents = 'none';
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+            ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+            ripple.style.transition = 'transform 0.3s, opacity 0.3s';
+            ripple.style.transform = 'scale(0)';
+            this.style.position = 'relative';
+            this.style.overflow = 'hidden';
+            this.appendChild(ripple);
+            setTimeout(() => { ripple.style.transform = 'scale(1)'; ripple.style.opacity = '0'; }, 10);
+            setTimeout(() => ripple.remove(), 300);
+        });
+    });
+</script>
+</body>
+</html>
